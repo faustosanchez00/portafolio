@@ -140,6 +140,7 @@
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   }
   .hero-overlay{
+    pointer-events:none;
     position:absolute;inset:0;z-index:1;
     background:
       linear-gradient(to top, rgba(10,9,8,0.92) 0%, rgba(10,9,8,0.25) 42%, rgba(10,9,8,0.45) 100%),
@@ -209,7 +210,22 @@
   /* el propio video/foto define la altura -> vertical queda alto y angosto, horizontal queda ancho y bajo */
   .frame video,.frame img{width:100%;height:auto;display:block;}
   .frame:has(video[data-src]){min-height:0;}
-  .frame [hidden]{display:none!important;}
+  /* Reserva la relación del archivo original aunque el reproductor cambie de calidad. */
+  .frame.video-frame{aspect-ratio:var(--video-ratio);min-height:0;}
+  .frame.video-frame > video,.frame.video-frame > .video-poster,.hero-media > .video-poster{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  }
+  .video-poster{
+    z-index:1;display:block;pointer-events:none;opacity:1;
+  }
+  .show-video > .video-poster{opacity:0;transition:opacity .15s linear;}
+  .frame > .video-retry{z-index:3;color:var(--ink);cursor:pointer;border-radius:50%;}
+  .hero-media > .video-retry{
+    position:absolute;bottom:28%;right:clamp(20px,5vw,64px);z-index:3;
+    color:var(--ink);padding:8px 14px;cursor:pointer;
+  }
+  .frame [hidden],.hero-media [hidden]{display:none!important;}
+  @media(prefers-reduced-motion:reduce){.show-video > .video-poster{transition:none;}}
   .frame .placeholder-tag{
     position:absolute;top:10px;left:10px;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;
     letter-spacing:0.08em;color:var(--ink-dim);background:rgba(0,0,0,0.4);padding:3px 7px;border:1px solid var(--line);
@@ -311,6 +327,7 @@
   <section class="hero" id="inicio">
     <div class="hero-media">
       <video id="heroVideo" muted loop playsinline preload="none" poster="poster-J7iCB2vK.jpg" data-src="https://videos.files.wordpress.com/J7iCB2vK/mangekyo2_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/J7iCB2vK/mangekyo2_mp4_hd.mp4"></video>
+          <img class="video-poster" src="poster-J7iCB2vK.jpg" alt="" fetchpriority="high">
     </div>
     <div class="hero-overlay"></div>
 
@@ -336,8 +353,9 @@
     <div class="work-grid">
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1920/1080">
           <video width="1920" height="1080" muted loop playsinline preload="none" poster="poster-H0Aa59TL.jpg" data-src="https://videos.files.wordpress.com/H0Aa59TL/no-quiero-usar-ia-portafolio-web-1080p.mp4" data-small-src="https://videos.files.wordpress.com/H0Aa59TL/no-quiero-usar-ia-portafolio-web-1080p_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/H0Aa59TL/no-quiero-usar-ia-portafolio-web-1080p_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-H0Aa59TL.jpg" alt="" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Fragmento de video para mi canal de YouTube</h3>
@@ -346,8 +364,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-ayucOzhT.jpg" data-src="https://videos.files.wordpress.com/TCDYSRQ0/fatima-muro-marca-personal-portafolio-web.mp4" data-small-src="https://videos.files.wordpress.com/ayucOzhT/fatima-muro-marca-personal_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/TCDYSRQ0/fatima-muro-marca-personal-portafolio-web_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-ayucOzhT.jpg" alt="" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Contenido para @insightsbyfatima</h3>
@@ -356,8 +375,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-K37f18BO.jpg" data-src="https://videos.files.wordpress.com/K37f18BO/video-3_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/K37f18BO/video-3_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/K37f18BO/video-3_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-K37f18BO.jpg" alt="" loading="lazy" decoding="async">
           <span class="tc-corner">00:00:34:12</span>
           <div class="play"></div>
         </div>
@@ -368,8 +388,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-a7L4B9Ak.jpg" data-src="https://videos.files.wordpress.com/a7L4B9Ak/libreria_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/a7L4B9Ak/libreria_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/a7L4B9Ak/libreria_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-a7L4B9Ak.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -381,8 +402,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1920/1080">
           <video width="1920" height="1080" muted loop playsinline preload="none" poster="poster-MferhxKe.jpg" data-src="https://videos.files.wordpress.com/MferhxKe/equipo_h.mp4" data-small-src="https://videos.files.wordpress.com/MferhxKe/equipo_h_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/MferhxKe/equipo_h_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-MferhxKe.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -394,8 +416,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-4rGm4LPv.jpg" data-src="https://videos.files.wordpress.com/4rGm4LPv/content_creation_1_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/4rGm4LPv/content_creation_1_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/4rGm4LPv/content_creation_1_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-4rGm4LPv.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -407,8 +430,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-mQn34cMJ.jpg" data-src="https://videos.files.wordpress.com/mQn34cMJ/personajes_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/mQn34cMJ/personajes_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/mQn34cMJ/personajes_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-mQn34cMJ.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -420,8 +444,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:3840/2160">
           <video width="3840" height="2160" muted loop playsinline preload="none" poster="poster-IFwk3TNT.jpg" data-src="https://videos.files.wordpress.com/IFwk3TNT/mangekyo1_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/IFwk3TNT/mangekyo1_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/IFwk3TNT/mangekyo1_mp4.adaptive_8.m3u8"></video>
+          <img class="video-poster" src="poster-IFwk3TNT.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -433,8 +458,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-1OPcyJas.jpg" data-src="https://videos.files.wordpress.com/1OPcyJas/chilacos-almendrados_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/1OPcyJas/chilacos-almendrados_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/1OPcyJas/chilacos-almendrados_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-1OPcyJas.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -446,8 +472,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-V8XE3TaY.jpg" data-src="https://videos.files.wordpress.com/V8XE3TaY/burger_demogorgon_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/V8XE3TaY/burger_demogorgon_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/V8XE3TaY/burger_demogorgon_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-V8XE3TaY.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -459,8 +486,9 @@
       </article>
 
       <article class="card">
-        <div class="frame">
+        <div class="frame video-frame" style="--video-ratio:1080/1920">
           <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-ZEWXzNL6.jpg" data-src="https://videos.files.wordpress.com/FSg3sINf/condesa-portafolio-web.mp4" data-small-src="https://videos.files.wordpress.com/ZEWXzNL6/condesa_v1_mp4_hd.mp4" data-hls="https://videos.files.wordpress.com/FSg3sINf/condesa-portafolio-web_mp4.adaptive_4.m3u8"></video>
+          <img class="video-poster" src="poster-ZEWXzNL6.jpg" alt="" loading="lazy" decoding="async">
           <span class="placeholder-tag">Proyecto para colega barista</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -568,9 +596,14 @@
   const videos = [heroVideo, ...previews];
   const nearby = new Set(), visible = new Set(), states = new WeakMap();
   let active = null, pinned = null, warm = null, queued = false, library;
-  const nativeHls = !window.MediaSource && !!heroVideo.canPlayType('application/vnd.apple.mpegurl');
+  // Safari's native HLS on Apple devices; Chromium can report "maybe" without smooth playback.
+  const appleSafari = /AppleWebKit/i.test(navigator.userAgent) &&
+    !/(Chrome|Chromium|Edg|OPR|SamsungBrowser)\//i.test(navigator.userAgent);
+  const nativeHls = (appleSafari || !window.MediaSource) &&
+    !!heroVideo.canPlayType('application/vnd.apple.mpegurl');
   const warmBudget = 2; // Only prime the next two cards, rather than the whole page.
   let heroReady = false;
+  const surfaces = new WeakMap();
 
   function engine() {
     if (window.Hls?.isSupported()) return Promise.resolve(window.Hls);
@@ -591,19 +624,26 @@
     return video.webkitDisplayingFullscreen || document.fullscreenElement === video;
   }
   function mp4(video, state) {
+    const at = video.currentTime;
+    state.mode = 'mp4';
     state.hls?.destroy();
     state.hls = null;
-    state.mode = 'mp4';
     video.preload = 'auto';
     video.src = (narrowScreen.matches || conserveData) && video.dataset.smallSrc
       ? video.dataset.smallSrc : video.dataset.src;
+    if (at > 0.5) video.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(video.duration) && at < video.duration) video.currentTime = at;
+    }, {once:true});
     if (active === video) requestPlayback(video);
   }
   function requestPlayback(video) {
     const state = states.get(video);
     if (!state || state.mode === 'waiting' || (state.hls && !state.attached) || !video.paused) return;
     video.play().catch(error => {
-      if (error.name !== 'AbortError' && active === video && video.paused) video.controls = true;
+      if (error.name !== 'AbortError' && active === video && video.paused) {
+        const surface = surfaces.get(video);
+        if (surface) surface.retry.hidden = false;
+      }
     });
   }
   function fallback(video, state) {
@@ -611,7 +651,14 @@
     clearTimeout(state.timer);
     state.failed = true;
     if (active === video) mp4(video, state);
-    else { state.hls?.destroy(); state.hls = null; if (warm === video) warm = null; schedule(); }
+    else {
+      const hls = state.hls;
+      state.hls = null;
+      hls?.destroy();
+      if (state.mode === 'native') { video.removeAttribute('src'); video.load(); }
+      if (warm === video) warm = null;
+      schedule();
+    }
   }
   function useHls(video, state, Hls) {
     if (states.get(video) !== state || (active !== video && warm !== video)) return;
@@ -648,6 +695,7 @@
     let state = states.get(video);
     if (state) {
       if (state.failed && active === video && state.mode !== 'mp4') mp4(video, state);
+      else if (state.mode === 'native' && active === video) video.preload = 'auto';
       else if (state.hls && state.manifest && active === video) {
         if (state.primed) { state.adaptive = true; state.hls.loadLevel = -1; }
         if (!state.hls.loadingEnabled) state.hls.startLoad();
@@ -659,7 +707,7 @@
     if (!video.dataset.hls) { mp4(video, state); return; }
     if (nativeHls) {
       state.mode = 'native';
-      video.preload = 'auto';
+      video.preload = priming ? 'metadata' : 'auto';
       video.src = video.dataset.hls;
     } else {
       engine().then(Hls => useHls(video, state, Hls)).catch(() => fallback(video, state));
@@ -724,15 +772,74 @@
     requestAnimationFrame(() => { queued = false; update(); });
   }
   function playVideo(video) { pinned = video; activate(video); }
+  function guardPicture(video) {
+    const host = video.parentElement;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = video === heroVideo ? 'video-retry glass' : 'video-retry play glass';
+    const project = host.closest('article')?.querySelector('h3')?.textContent;
+    retry.setAttribute('aria-label', project ? 'Reproducir: ' + project : 'Reproducir video de portada');
+    if (video === heroVideo) retry.textContent = 'Reproducir';
+    retry.hidden = !reduce || video === heroVideo;
+    host.append(retry);
+    const surface = {retry, frame:null, epoch:0, timer:null};
+    surfaces.set(video,surface);
+    const conceal = () => {
+      host.classList.remove('show-video');
+      ++surface.epoch;
+      if (surface.frame !== null) video.cancelVideoFrameCallback?.(surface.frame);
+      surface.frame = null;
+    };
+    const revealWhenPainted = () => {
+      if (video.paused || video.seeking || video.readyState < 2 || surface.frame !== null) return;
+      const epoch = surface.epoch;
+      const reveal = () => {
+        if (epoch !== surface.epoch) return;
+        surface.frame = null;
+        if (video.paused || video.seeking || video.readyState < 2 || !video.videoWidth) return;
+        clearTimeout(surface.timer);
+        host.classList.add('show-video');
+        retry.hidden = true;
+      };
+      if (typeof video.requestVideoFrameCallback === 'function')
+        surface.frame = video.requestVideoFrameCallback(reveal);
+      else requestAnimationFrame(reveal);
+    };
+    ['pause','waiting','seeking','emptied','ended','error','abort'].forEach(event =>
+      video.addEventListener(event,conceal));
+    ['playing','seeked'].forEach(event => video.addEventListener(event,revealWhenPainted));
+    video.addEventListener('timeupdate', () => {
+      if (!host.classList.contains('show-video')) revealWhenPainted();
+    });
+    video.addEventListener('waiting', () => {
+      clearTimeout(surface.timer);
+      if (active !== video) return;
+      surface.timer = setTimeout(() => {
+        if (active !== video || host.classList.contains('show-video')) return;
+        const state = states.get(video);
+        if (state && state.mode !== 'mp4') fallback(video,state);
+        else retry.hidden = false;
+      }, 4500);
+    });
+    video.addEventListener('error', () => {
+      if (active === video && states.get(video)?.mode === 'mp4') retry.hidden = false;
+    });
+    retry.addEventListener('click', () => {
+      const state = states.get(video);
+      if (video.error && state?.mode === 'mp4') video.load();
+      playVideo(video);
+    });
+  }
   for (const video of videos) {
     video.closest('.frame')?.querySelectorAll('.placeholder-tag, .play').forEach(el => el.hidden = true);
+    guardPicture(video);
     video.addEventListener('click', () => { if (video.paused) playVideo(video); });
     video.addEventListener('playing', () => {
       clearTimeout(states.get(video)?.timer);
       if (video === heroVideo) heroReady = true;
       schedule();
     });
-    video.addEventListener('canplay', () => {
+    video.addEventListener('loadedmetadata', () => {
       if (nativeHls && warm === video) {
         clearTimeout(states.get(video)?.timer);
         warm = null;
