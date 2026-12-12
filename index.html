@@ -6,6 +6,8 @@
 <title>Fausto Sánchez — Portafolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://videos.files.wordpress.com">
+<link rel="preload" href="poster-J7iCB2vK.jpg" as="image" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -206,6 +208,8 @@
   }
   /* el propio video/foto define la altura -> vertical queda alto y angosto, horizontal queda ancho y bajo */
   .frame video,.frame img{width:100%;height:auto;display:block;}
+  .frame:has(video[data-src]){min-height:0;}
+  .frame [hidden]{display:none!important;}
   .frame .placeholder-tag{
     position:absolute;top:10px;left:10px;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;
     letter-spacing:0.08em;color:var(--ink-dim);background:rgba(0,0,0,0.4);padding:3px 7px;border:1px solid var(--line);
@@ -306,9 +310,7 @@
   <!-- HERO — reel a pantalla casi completa -->
   <section class="hero" id="inicio">
     <div class="hero-media">
-      <video id="heroVideo" autoplay muted loop playsinline>
-        <source src="https://videos.files.wordpress.com/J7iCB2vK/mangekyo2_mp4_hd_1080p.mp4" type="video/mp4">
-      </video>
+      <video id="heroVideo" muted loop playsinline preload="none" poster="poster-J7iCB2vK.jpg" data-src="https://videos.files.wordpress.com/J7iCB2vK/mangekyo2_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/J7iCB2vK/mangekyo2_mp4_hd.mp4"></video>
     </div>
     <div class="hero-overlay"></div>
 
@@ -335,9 +337,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/H0Aa59TL/no-quiero-usar-ia-portafolio-web-1080p.mp4" type="video/mp4">
-          </video>
+          <video width="1920" height="1080" muted loop playsinline preload="none" poster="poster-H0Aa59TL.jpg" data-src="https://videos.files.wordpress.com/H0Aa59TL/no-quiero-usar-ia-portafolio-web-1080p.mp4" data-small-src="https://videos.files.wordpress.com/H0Aa59TL/no-quiero-usar-ia-portafolio-web-1080p_mp4_hd.mp4"></video>
         </div>
         <div class="card-body">
           <h3>Fragmento de video para mi canal de YouTube</h3>
@@ -347,9 +347,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/ayucOzhT/fatima-muro-marca-personal.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-ayucOzhT.jpg" data-src="https://videos.files.wordpress.com/TCDYSRQ0/fatima-muro-marca-personal-portafolio-web.mp4" data-small-src="https://videos.files.wordpress.com/ayucOzhT/fatima-muro-marca-personal_mp4_hd.mp4"></video>
         </div>
         <div class="card-body">
           <h3>Contenido para @insightsbyfatima</h3>
@@ -359,11 +357,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <!-- Sustituye por tu clip: -->
-            <!-- <source src="mezcal-28.mp4" type="video/mp4"> -->
-             <source src="https://videos.files.wordpress.com/K37f18BO/video-3.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-K37f18BO.jpg" data-src="https://videos.files.wordpress.com/K37f18BO/video-3_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/K37f18BO/video-3_mp4_hd.mp4"></video>
           <span class="tc-corner">00:00:34:12</span>
           <div class="play"></div>
         </div>
@@ -375,9 +369,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/a7L4B9Ak/libreria.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-a7L4B9Ak.jpg" data-src="https://videos.files.wordpress.com/a7L4B9Ak/libreria_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/a7L4B9Ak/libreria_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -390,9 +382,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/MferhxKe/equipo_h.mp4" type="video/mp4">
-          </video>
+          <video width="1920" height="1080" muted loop playsinline preload="none" poster="poster-MferhxKe.jpg" data-src="https://videos.files.wordpress.com/MferhxKe/equipo_h.mp4" data-small-src="https://videos.files.wordpress.com/MferhxKe/equipo_h_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -405,9 +395,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/4rGm4LPv/content_creation_1.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-4rGm4LPv.jpg" data-src="https://videos.files.wordpress.com/4rGm4LPv/content_creation_1_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/4rGm4LPv/content_creation_1_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -420,9 +408,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/mQn34cMJ/personajes.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-mQn34cMJ.jpg" data-src="https://videos.files.wordpress.com/mQn34cMJ/personajes_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/mQn34cMJ/personajes_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -435,9 +421,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/IFwk3TNT/mangekyo1.mp4" type="video/mp4">
-          </video>
+          <video width="3840" height="2160" muted loop playsinline preload="none" poster="poster-IFwk3TNT.jpg" data-src="https://videos.files.wordpress.com/IFwk3TNT/mangekyo1_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/IFwk3TNT/mangekyo1_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -450,9 +434,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/1OPcyJas/chilacos-almendrados.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-1OPcyJas.jpg" data-src="https://videos.files.wordpress.com/1OPcyJas/chilacos-almendrados_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/1OPcyJas/chilacos-almendrados_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -465,9 +447,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/V8XE3TaY/burger_demogorgon.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-V8XE3TaY.jpg" data-src="https://videos.files.wordpress.com/V8XE3TaY/burger_demogorgon_mp4_hd_1080p.mp4" data-small-src="https://videos.files.wordpress.com/V8XE3TaY/burger_demogorgon_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Sustituye por tu clip</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -480,9 +460,7 @@
 
       <article class="card">
         <div class="frame">
-          <video muted loop playsinline>
-            <source src="https://videos.files.wordpress.com/ZEWXzNL6/condesa_v1.mp4" type="video/mp4">
-          </video>
+          <video width="1080" height="1920" muted loop playsinline preload="none" poster="poster-ZEWXzNL6.jpg" data-src="https://videos.files.wordpress.com/FSg3sINf/condesa-portafolio-web.mp4" data-small-src="https://videos.files.wordpress.com/ZEWXzNL6/condesa_v1_mp4_hd.mp4"></video>
           <span class="placeholder-tag">Proyecto para colega barista</span>
           <span class="tc-corner">00:00:00:00</span>
           <div class="play"></div>
@@ -511,7 +489,7 @@
         <p>Me gusta cuidar los detalles y que cada proyecto tenga una intención y no solo una buena estética. Por ello, he desarrollado un flujo de trabajo que me permite trabajar sin fricción para entregar resultados consistentes y ordenados.</p>
       </div>
       <div class="frame about-photo">
-        <img src="https://www.aphotostudio.com.mx/wp-content/uploads/2026/07/DSC_2760_web.jpg" alt="Foto de Fausto Sánchez">
+        <img loading="lazy" decoding="async" src="https://www.aphotostudio.com.mx/wp-content/uploads/2026/07/DSC_2760_web.jpg" alt="Foto de Fausto Sánchez">
         <!-- Sustituye el src de arriba por tu foto, p. ej.: src="foto.jpg" -->
         <span class="placeholder-tag" id="photoTag">Sustituye por tu foto</span>
       </div>
@@ -581,21 +559,66 @@
     cards.forEach(c => c.classList.add('in'));
   }
 
-  // activa cualquier <video> con un <source> real: lo reproduce en loop y oculta los indicadores de placeholder
-  function activateVideo(video){
-    const source = video.querySelector('source');
-    if(!source || !source.getAttribute('src')) return;
-    video.muted = true; // requerido por los navegadores para autoplay
-    const frame = video.closest('.frame');
-    if(frame){
-      const tag = frame.querySelector('.placeholder-tag'); if(tag) tag.style.display = 'none';
-      const play = frame.querySelector('.play'); if(play) play.style.display = 'none';
+  // No iniciar descargas de video fuera de pantalla.
+  const narrowScreen = window.matchMedia('(max-width: 767px)');
+  const previews = [...document.querySelectorAll('.work-grid video[data-src]')];
+  const heroVideo = document.getElementById('heroVideo');
+  const videos = [...previews, heroVideo];
+  const visibleVideos = new Set();
+  function loadVideo(video) {
+    if (!video.getAttribute('src')) {
+      video.src = narrowScreen.matches && video.dataset.smallSrc
+        ? video.dataset.smallSrc : video.dataset.src;
     }
-    const tryPlay = () => video.play().catch(err => console.warn('No se pudo autoreproducir un video:', err));
-    tryPlay();
-    video.addEventListener('loadeddata', tryPlay);
-    document.addEventListener('click', tryPlay, { once: true }); // respaldo: primer clic del usuario
   }
+  function playVideo(video) {
+    loadVideo(video);
+    video.play().catch(error => {
+      if (error.name !== 'AbortError' && video.paused) video.controls = true;
+    });
+  }
+  function syncVideo(video) {
+    if (document.hidden) {
+      video.pause();
+    } else if (visibleVideos.has(video)) {
+      if (!reduce && video.paused) playVideo(video);
+    } else if (!video.webkitDisplayingFullscreen && document.fullscreenElement !== video) {
+      video.pause();
+    }
+  }
+  for (const video of videos) {
+    const frame = video.closest('.frame');
+    if (frame) frame.querySelectorAll('.placeholder-tag, .play').forEach(el => el.hidden = true);
+    video.addEventListener('click', () => { if (video.paused) playVideo(video); });
+    if (reduce) {
+      video.tabIndex = 0;
+      video.setAttribute('aria-label', 'Reproducir video');
+      video.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playVideo(video);
+        }
+      });
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const playback = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          visibleVideos.add(video);
+          if (!reduce && !document.hidden) playVideo(video);
+        } else {
+          visibleVideos.delete(video);
+          syncVideo(video);
+        }
+      }
+    }, { threshold: 0.12 });
+    videos.forEach(video => playback.observe(video));
+  } else if (!reduce) {
+    playVideo(heroVideo);
+  }
+  document.addEventListener('visibilitychange', () => videos.forEach(syncVideo));
   const iconMuted = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 5V4L8 9H4z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>';
   const iconUnmuted = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
   const iconExpand = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5"/><path d="M4 15v5h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/></svg>';
@@ -615,25 +638,20 @@
     muteBtn.addEventListener('click', function(e){
       e.stopPropagation();
       video.muted = !video.muted;
+      if (video.paused) playVideo(video);
       muteBtn.innerHTML = video.muted ? iconMuted : iconUnmuted;
       muteBtn.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
     });
 
     bar.querySelector('.mc-full').addEventListener('click', function(e){
       e.stopPropagation();
-      if(video.requestFullscreen) video.requestFullscreen();
-      else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      if (video.paused) playVideo(video);
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else if (video.webkitEnterFullscreen && video.readyState >= 1) video.webkitEnterFullscreen();
     });
   }
   document.querySelectorAll('.work-grid video').forEach(injectMediaControls);
-  document.querySelectorAll('video').forEach(activateVideo);
-
-  // muestra el badge REC solo cuando el video del hero tenga clip real
-  const heroVideo = document.getElementById('heroVideo');
-  const badge = document.getElementById('playheadBadge');
-  if(heroVideo.querySelector('source') && heroVideo.querySelector('source').getAttribute('src')){
-    badge.style.display = 'block';
-  }
+  if (heroVideo.dataset.src) document.getElementById('playheadBadge').style.display = 'block';
 
   // oculta el indicador de placeholder de la foto de "Sobre mí" si ya se puso una imagen real
   const aboutImg = document.querySelector('.about-photo img');
